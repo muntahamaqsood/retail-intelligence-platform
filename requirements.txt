@@ -1,0 +1,10 @@
+pandas
+numpy
+openpyxl
+duckdb
+scikit-learn
+matplotlib
+holidays
+streamlit
+altair
+pytest

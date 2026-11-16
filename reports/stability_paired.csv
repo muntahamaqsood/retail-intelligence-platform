@@ -1,0 +1,7 @@
+comparison,mean_gain_units,ci95_low,ci95_high,median_gain,challenger_wins_%,interval_excludes_0
+RF adjusted vs 4-week average,872,-2313,3843,917,56.8,False
+RF adjusted vs RF all,3004,-867,6010,1224,56.8,False
+RF adjusted vs LR adjusted,1961,-858,4535,1787,65.9,False
+RF adjusted vs seasonal (adj.),2076,-1038,5762,3122,61.4,False
+RF adjusted vs previous week,4345,376,8297,3526,59.1,True
+LR excl_dup vs 4-week average,-850,-3320,2875,-2391,45.5,False

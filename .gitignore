@@ -1,0 +1,39 @@
+
+# Python virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Python test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw and intermediate datasets
+data/raw/
+data/interim/
+
+# Generated warehouse database
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+warehouse/*.tmp
+
+# Generated ML datasets (rebuild from source)
+data/processed/
+
+# Temporary and local files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Transaction-level duplicate report (regenerated locally)
+reports/cross_sheet_duplicates.csv

@@ -1,0 +1,4 @@
+variant,mean_MAE,std,min,max
+all,18218,300,17876,18748
+adjusted,15225,183,14979,15524
+excl_dup,18297,391,17806,18988

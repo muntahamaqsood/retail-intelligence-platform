@@ -1,0 +1,16 @@
+variant,model,Jan-Apr,May-Aug,Sep-Nov,overall
+all,prev_week,16964,15216,27214,19277
+all,moving_avg_4,12854,13119,22474,15805
+all,same_week_last_year,29141,20601,27193,25072
+all,linear_regression,19715,14036,20709,17685
+all,random_forest,21627,13121,20914,17937
+adjusted,prev_week,16964,15216,27214,19277
+adjusted,moving_avg_4,12854,13119,22474,15805
+adjusted,same_week_last_year,14699,16163,20488,17008
+adjusted,linear_regression,14595,14157,22981,16894
+adjusted,random_forest,12121,11543,22437,14933
+excl_dup,prev_week,16964,15216,27214,19277
+excl_dup,moving_avg_4,12854,13119,22474,15805
+excl_dup,same_week_last_year,29141,20601,20488,23091
+excl_dup,linear_regression,17601,12594,21331,16655
+excl_dup,random_forest,21498,13161,21578,18111

@@ -1,0 +1,16 @@
+variant,model,n_weeks,MAE,RMSE,sMAPE_%,MAE_vs_prev_week_%,weeks_better_than_prev_%,MAE_Sep-Nov
+all,prev_week,44,19277,24389,19.78,0.0,0.0,27214
+all,moving_avg_4,44,15805,21055,15.89,18.0,52.3,22474
+all,same_week_last_year,44,25072,35758,22.73,-30.1,47.7,27193
+all,linear_regression,44,17685,21581,18.16,8.3,54.5,20709
+all,random_forest,44,17937,22548,17.89,7.0,52.3,20914
+adjusted,prev_week,44,19277,24389,19.78,0.0,0.0,27214
+adjusted,moving_avg_4,44,15805,21055,15.89,18.0,52.3,22474
+adjusted,same_week_last_year,44,17008,21479,17.14,11.8,54.5,20488
+adjusted,linear_regression,44,16894,20128,17.14,12.4,50.0,22981
+adjusted,random_forest,44,14933,19040,14.66,22.5,59.1,22437
+excl_dup,prev_week,44,19277,24389,19.78,0.0,0.0,27214
+excl_dup,moving_avg_4,44,15805,21055,15.89,18.0,52.3,22474
+excl_dup,same_week_last_year,44,23091,31534,21.73,-19.8,50.0,20488
+excl_dup,linear_regression,44,16655,21025,17.17,13.6,56.8,21331
+excl_dup,random_forest,44,18111,22663,18.03,6.1,54.5,21578
