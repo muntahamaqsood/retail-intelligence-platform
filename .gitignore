@@ -37,3 +37,5 @@ Thumbs.db
 .idea/
 # Transaction-level duplicate report (regenerated locally)
 reports/cross_sheet_duplicates.csv
+# Transaction-level investigation report (local only)
+reports/largest_transactions.csv
