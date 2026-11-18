@@ -54,6 +54,8 @@ Invoices `518505` and `524174` each contained the same 45 product lines, quantit
 
 No invoice among the 39,400 demand-target invoices spanned multiple weeks; this supports calculating each large invoice's share of its corresponding weekly total.
 
+A sample of the 15 largest transaction lines is available in [largest_transactions_sanitised.csv](../reports/largest_transactions_sanitised.csv). Customer IDs have been removed from this published report; invoice numbers, product codes and timestamps remain, so the records can still be linked to the original public dataset.
+
 ## 3. Forecasting and leakage prevention
 
 **Target:** total units sold per week.
