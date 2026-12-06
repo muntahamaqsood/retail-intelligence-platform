@@ -12,11 +12,15 @@ Outputs in data/processed/:
   ml_adjusted.csv     same, excluding flagged extreme orders
   ml_excl_dup.csv     same, excluding only the suspected duplicate invoice(s)
 
-Leakage rules
-  * lag / rolling features use ONLY earlier weeks (shift(1) before any rolling mean)
-  * calendar features come from a PLANNED calendar (weekdays + UK bank holidays)
-  * observed trading days are kept in weekly_series.csv for analysis only,
-    and are NOT present in the ml_*.csv files
+Feature construction
+  * The lag and rolling columns use earlier sales only. I shift the series
+    before calculating each rolling average.
+  * I inferred the usual trading weekdays from sales across the full dataset,
+    including the evaluation period. Expected trading days also account for
+    UK bank holidays, so the weekday schedule includes information from the
+    evaluation period.
+  * I save observed trading days in weekly_series.csv for review. The models
+    do not use that observed count as an input.
 """
 from datetime import timedelta
 from pathlib import Path

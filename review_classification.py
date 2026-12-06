@@ -1,6 +1,6 @@
 
 """
-DAY 3 - Retail Intelligence Platform
+Retail Intelligence Platform
 Transaction Classification Review
 
 Purpose:
@@ -38,16 +38,17 @@ REPORTS.mkdir(parents=True, exist_ok=True)
 
 
 # ==========================================
-# 2. CANDIDATE ADMINISTRATIVE STOCK CODES
+# 2. ADMINISTRATIVE STOCK CODES
 # ==========================================
 
 # These are provisional classifications.
-# We will review them using actual descriptions.
+# This list matches the administrative-code rules used by the warehouse.
 
 ADMIN_CODES = {
     "POST",
     "D",
     "M",
+    "C3",
     "BANK CHARGES",
     "AMAZONFEE",
     "DOT",
@@ -143,7 +144,7 @@ def review_stock_codes(df):
         df["StockCode"].map(is_admin)
     )
 
-    # Existing five-digit rule from Day 2.
+    # Initial five-digit rule used in check_forecasting.py.
     # This is only used for comparison.
     unusual = df[
         ~df["StockCode"].str.match(
@@ -223,9 +224,9 @@ def compare_classification(df):
     print(f"Newly recovered rows: {recovered:,}")
 
     print(
-        "\nNote: The new rule is provisional until "
-        "we review the stock-code report."
-    )
+    "\nThis script compares candidate codes. The warehouse applies its "
+    "administrative-code rules in src/build_warehouse.py."
+)
 
     return df
 
@@ -356,30 +357,17 @@ def create_weekly_calendar(df):
 # ==========================================
 
 def main():
-
     print("=" * 55)
-    print("DAY 3 - TRANSACTION CLASSIFICATION REVIEW")
+    print("TRANSACTION CLASSIFICATION REVIEW")
     print("=" * 55)
 
     df = load_data()
-
     df = review_stock_codes(df)
-
     df = compare_classification(df)
-
     review_large_transactions(df)
-
     create_weekly_calendar(df)
 
-    print("\n" + "=" * 55)
-    print("DAY 3 REVIEW COMPLETED SUCCESSFULLY!")
-    print("=" * 55)
-
-    print("\nNext steps:")
-    print("1. Review unusual stock codes.")
-    print("2. Investigate large orders/cancellations.")
-    print("3. Finalise transaction classification.")
-    print("4. Build DuckDB star schema.")
+    print("\nClassification review complete.")
 
 
 if __name__ == "__main__":

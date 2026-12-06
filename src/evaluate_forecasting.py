@@ -9,8 +9,8 @@ Needs: pandas, numpy, scikit-learn, matplotlib
 
 Method
   * Test period: every modelled week from TEST_START onward (2011).
-  * For each test week, models are trained ONLY on strictly earlier weeks
-    (expanding window, refit at every step) and predict that single week.
+  * For each test week, the models are trained on earlier weeks only, using an expanding window, and predict that week. The expected-trading-days 
+    feature uses weekdays inferred from the full dataset, including the evaluation period.
   * Baselines: previous week, 4-week moving average, same week last year.
   * Models: Linear Regression and Random Forest.
   * lag_52 is a baseline only: too few training rows have it before the test period.
@@ -42,7 +42,14 @@ SEED = 42
 
 def smape(y, p) -> float:
     denom = np.abs(y) + np.abs(p)
-    return float(np.mean(np.where(denom == 0, 0.0, 2 * np.abs(y - p) / denom)) * 100)
+    ratios = np.zeros_like(denom, dtype=float)
+    np.divide(
+        2 * np.abs(y - p),
+        denom,
+        out=ratios,
+        where=denom != 0,
+    )
+    return float(np.mean(ratios) * 100)
 
 
 def mae(y, p) -> float:
@@ -61,8 +68,11 @@ def walk_forward(df: pd.DataFrame) -> pd.DataFrame:
         test = df.loc[[i]]
 
         lin = LinearRegression().fit(train[LINEAR_FEATURES], train["target"])
-        rf = RandomForestRegressor(n_estimators=300, min_samples_leaf=2,
-                                   random_state=SEED).fit(train[FOREST_FEATURES], train["target"])
+        rf = RandomForestRegressor(
+            n_estimators=300,
+            min_samples_leaf=2,
+            random_state=SEED,
+        ).fit(train[FOREST_FEATURES], train["target"])
         rows.append({
             "week_start": week,
             "actual": float(test["target"].iloc[0]),
@@ -85,10 +95,15 @@ def summarise(pred: pd.DataFrame, variant: str) -> pd.DataFrame:
         p = pred[m].to_numpy()
         err = np.abs(y - p)
         out.append({
-            "variant": variant, "model": m, "n_weeks": len(y),
-            "MAE": round(mae(y, p)), "RMSE": round(rmse(y, p)),
+            "variant": variant,
+            "model": m,
+            "n_weeks": len(y),
+            "MAE": round(mae(y, p)),
+            "RMSE": round(rmse(y, p)),
             "sMAPE_%": round(smape(y, p), 2),
-            "MAE_vs_prev_week_%": round((1 - mae(y, p) / mae(y, pred["prev_week"].to_numpy())) * 100, 1),
+            "MAE_vs_prev_week_%": round(
+                (1 - mae(y, p) / mae(y, pred["prev_week"].to_numpy())) * 100, 1
+            ),
             "weeks_better_than_prev_%": round(float(np.mean(err < base_err)) * 100, 1),
             "MAE_Sep-Nov": round(float(err[season].mean())) if season.any() else np.nan,
         })
@@ -103,7 +118,8 @@ def plot(pred: pd.DataFrame, variant: str) -> None:
     fig, ax = plt.subplots(figsize=(11, 4.8))
     ax.plot(pred["week_start"], pred["actual"], color="black", linewidth=2, label="Actual")
     ax.plot(pred["week_start"], pred["prev_week"], alpha=0.4, label="Previous week")
-    ax.plot(pred["week_start"], pred["same_week_last_year"], alpha=0.7, label="Same week last year")
+    ax.plot(pred["week_start"], pred["same_week_last_year"], alpha=0.7,
+            label="Same week last year")
     ax.plot(pred["week_start"], pred["linear_regression"], label="Linear regression")
     ax.plot(pred["week_start"], pred["random_forest"], label="Random forest")
     ax.set_title(f"Walk-forward weekly demand forecasts - target variant: {variant}")
@@ -143,7 +159,10 @@ def main() -> None:
 
     summary = pd.concat(all_summary, ignore_index=True)
     summary.to_csv(REPORTS / "forecast_evaluation.csv", index=False)
-    long = pd.concat([p.assign(variant=v) for v, p in all_preds.items()], ignore_index=True)
+    long = pd.concat(
+        [pred.assign(variant=variant) for variant, pred in all_preds.items()],
+        ignore_index=True,
+    )
     long.to_csv(REPORTS / "forecast_predictions.csv", index=False)
 
     pd.set_option("display.width", 200)

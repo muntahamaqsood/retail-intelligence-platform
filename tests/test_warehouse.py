@@ -1,4 +1,4 @@
-"""
+r"""
 Warehouse tests. Save as  tests/test_warehouse.py  and run from the project root:
 
     .\.venv\Scripts\python.exe -m pytest tests -v

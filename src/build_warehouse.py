@@ -21,7 +21,7 @@ DB_PATH = ROOT / 'warehouse' / 'retail.duckdb'
 TEMP_PATH = ROOT / 'warehouse' / 'retail_building.duckdb'
 PAIR_WINDOW_HOURS = 24
 
-# Provisional business rules; review against reports/stockcode_review.csv.
+# Stock codes treated as administrative rather than merchandise.
 ADMIN_CODES = {
     'POST', 'D', 'M', 'BANK CHARGES', 'AMAZONFEE', 'DOT',
     'CRUK', 'S', 'B', 'ADJUST', 'ADJUST2', 'C2',

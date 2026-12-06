@@ -1,6 +1,6 @@
 
 """
-DAY 2: Retail Intelligence Platform
+Retail Intelligence Platform
 Forecasting feasibility and data-quality analysis.
 
 This script:
@@ -170,8 +170,8 @@ def add_quality_flags(df):
     df["is_nonpositive_qty"] = df["Quantity"] <= 0
     df["is_nonpositive_price"] = df["Price"] <= 0
 
-    # Provisional merchandise-code rule.
-    # We will review the excluded codes before final ETL.
+    # This initial rule flags stock codes that do not start with five digits.
+    # review_classification.py compares it with the warehouse rule.
     df["is_non_product"] = ~df[
         "StockCode"
     ].str.match(r"^\d{5}", na=False)
@@ -356,7 +356,7 @@ def main():
             f"Dataset not found: {RAW}"
         )
 
-    print("Starting Day 2 analysis...")
+    print("Starting forecasting feasibility and data-quality checks...")
 
     df = load_data()
     df = check_cross_sheet_duplicates(df)
@@ -376,7 +376,7 @@ def main():
 
     create_chart(weekly)
 
-    print("\nDay 2 analysis completed successfully!")
+    print("\nAnalysis complete.")
 
 
 if __name__ == "__main__":

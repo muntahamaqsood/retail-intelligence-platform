@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 # ==========================================
-# DAY 1: ONLINE RETAIL II DATASET INSPECTION
+# ONLINE RETAIL II DATASET INSPECTION
 # ==========================================
 
 file_path = Path("data/raw/online_retail_II.xlsx")

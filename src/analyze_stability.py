@@ -163,7 +163,6 @@ def paired_comparisons(err) -> None:
 
     out = pd.DataFrame(rows)
 
-    # NEW: Save results for the dashboard.
     output_path = REPORTS / "stability_paired.csv"
     out.to_csv(output_path, index=False)
 
@@ -219,7 +218,6 @@ def by_period(err, weeks, variants) -> None:
 
     out = pd.DataFrame(rows)
 
-    # NEW: Save results for the dashboard.
     output_path = REPORTS / "stability_by_period.csv"
     out.to_csv(output_path, index=False)
 
@@ -275,7 +273,6 @@ def seed_robustness() -> None:
 
     out = pd.DataFrame(rows)
 
-    # NEW: Save results for the dashboard.
     output_path = REPORTS / "stability_seeds.csv"
     out.to_csv(output_path, index=False)
 

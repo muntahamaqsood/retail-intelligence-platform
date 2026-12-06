@@ -22,7 +22,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "warehouse" / "retail.duckdb"
 PROC = ROOT / "data" / "processed"
 REPORTS = ROOT / "reports"
-# Removed during Day 2 (check_forecasting.py); the warehouse only holds the deduplicated data.
 CROSS_SHEET_DUPLICATES = 22_523
 VARIANT_HELP = {
     "all": "Training data includes every demand-target invoice.",
@@ -128,7 +127,7 @@ if page == "Data quality":
         FROM fact_sales""").iloc[0]
     total = int(f["total"])
     rows = [
-        ("Cross-sheet duplicate rows removed (Day 2)", CROSS_SHEET_DUPLICATES),
+        ("Cross-sheet duplicate rows removed", CROSS_SHEET_DUPLICATES),
         ("Cancellation lines (kept, flagged)", f["cancellations"]),
         ("Quantity <= 0 (kept, flagged)", f["nonpositive_qty"]),
         ("Price <= 0 (kept, flagged)", f["nonpositive_price"]),

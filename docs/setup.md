@@ -1,50 +1,48 @@
 # Run Retail Intelligence Platform locally
 
-These instructions explain how to set up and run the project locally. The raw dataset and generated DuckDB warehouse are not included in the repository, so you'll need to download the dataset and generate the outputs yourself. I haven't tested the setup from a fresh clone yet.
+This guide covers setting up the project, rebuilding its data, running the tests, and opening the dashboard. The repository doesn’t include the original workbook or the generated warehouse, so you’ll need to download the workbook and create the project data on your computer.
 
-## 1. Requirements
+## 1. What you’ll need
 
-- Python 3.15.2 was used during development and testing. Other Python versions have not been verified.
-- Dependencies listed in `requirements.txt`
-- [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) workbook, downloaded separately
+I developed and tested the project with **Python 3.15.2**. Other Python versions haven’t been verified.
 
-Save the downloaded workbook to:
+Download the [UCI Online Retail II workbook](https://archive.ics.uci.edu/dataset/502/online+retail+ii) and save it here:
 
 ```text
 data/raw/online_retail_II.xlsx
 ```
 
-Use the dataset in accordance with the UCI source's licence and citation information.
+Use the dataset according to UCI’s licence and citation information.
 
-## 2. Create the environment
+## 2. Set up Python
 
-Create a virtual environment from the repository root:
+From the project folder, create a virtual environment:
 
 ```sh
 python -m venv .venv
 ```
 
-Activate it in **Windows PowerShell**:
+In Windows PowerShell, activate it with:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Or on **macOS/Linux**:
+On macOS or Linux, use:
 
 ```sh
 source .venv/bin/activate
 ```
 
-Then install dependencies:
+Then install the project dependencies:
 
 ```sh
 python -m pip install -r requirements.txt
 ```
 
-## 3. Generate data and evaluate forecasts
+## 3. Build the data and run the forecasts
 
-Run these commands in order:
+Run these commands from the project folder, in order:
 
 ```sh
 python check_forecasting.py
@@ -55,17 +53,25 @@ python src/evaluate_forecasting.py
 python src/analyze_stability.py
 ```
 
-The pipeline generates local intermediate files, a DuckDB warehouse and evaluation outputs. Large generated files should stay out of GitHub. The commands are written to work with an activated environment, but macOS/Linux compatibility has not been tested.
+These commands create intermediate files, the DuckDB warehouse, and forecast evaluation outputs on your computer. The commands are written for an activated environment. I tested the setup on Windows. I haven’t verified it on macOS or Linux.
 
 ## 4. Run the tests
 
-Standard test run (previously observed: **42 passed, 1 skipped**):
+The synthetic tests use sample data, so they can run without the workbook or generated warehouse. I ran them and got **18 passing tests**:
+
+```sh
+python -m pytest tests/test_logic_synthetic.py -v
+```
+
+To run all tests, use:
 
 ```sh
 python -m pytest tests -v
 ```
 
-To enable the optional rebuild test on Windows PowerShell (previously observed: **43 passed**):
+The other **43 tests** cover the warehouse and forecasting workflows and need the project data. Before I added the synthetic tests, a standard run of those tests reported **42 passed and 1 skipped**.
+
+One test rebuilds the warehouse. To include it on Windows PowerShell, run:
 
 ```powershell
 $env:RETAIL_TEST_REBUILD = "1"
@@ -73,27 +79,31 @@ python -m pytest tests -v
 Remove-Item Env:\RETAIL_TEST_REBUILD
 ```
 
-## 5. Launch the dashboard
+Before I added the synthetic tests, that run reported **43 passed**.
+
+## 5. Open the dashboard
+
+From the project folder, start Streamlit:
 
 ```sh
 python -m streamlit run app/dashboard.py
 ```
 
-The dashboard has four sidebar pages: Overview, Data Quality, Forecast Results, and Stability and Limitations.
+The dashboard has four pages: Overview, Data Quality, Forecast Results, and Stability and Limitations.
 
-## 6. Repository guide
+## 6. Main project files
 
 ```text
 app/dashboard.py           Streamlit dashboard
 src/                       Data pipeline, warehouse, forecasting and analysis scripts
-check_forecasting.py       Root-level forecasting check
-review_classification.py   Root-level classification review
+check_forecasting.py       Forecasting checks
+review_classification.py   Transaction classification review
 tests/                     Warehouse and forecasting tests
-reports/                   Saved evaluation tables and stability outputs
+reports/                   Evaluation tables and stability outputs
 docs/images/               Dashboard screenshots
 requirements.txt           Python dependencies
 ```
 
-If something fails, first check that you are in the project folder, the dataset has the right filename, and the required packages and generated files are present.
+If a command fails, check that you’re running it from the project folder and that the workbook is saved with the expected filename.
 
 [Back to project overview](../README.md) · [Technical analysis](technical_analysis.md)

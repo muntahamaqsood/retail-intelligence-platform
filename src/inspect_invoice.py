@@ -1,4 +1,4 @@
-"""
+r"""
 Inspect one invoice in the warehouse.
 
     .\.venv\Scripts\python.exe src\inspect_invoice.py 524174
