@@ -84,11 +84,20 @@ if page == "Overview":
                COUNT(DISTINCT stock_code) AS products,
                COUNT(DISTINCT customer_id) FILTER (WHERE customer_id <> 0) AS customers
         FROM fact_sales""").iloc[0]
-    c1, c2, c3, c4 = st.columns([1.3, 1.5, 0.8, 0.9])
-    c1.metric("Transaction lines (after deduplication)", f"{int(k['n_rows']):,}")
-    c2.metric("Period", f"{pd.Timestamp(k['first_day']):%b %Y} – {pd.Timestamp(k['last_day']):%b %Y}")
+    c1, c2, c3, c4 = st.columns([1.2, 2.0, 0.8, 0.9])
+    c1.metric("Transaction rows", f"{int(k['n_rows']):,}")
+    c2.metric(
+        "Period",
+        f"{pd.Timestamp(k['first_day']):%Y}–{pd.Timestamp(k['last_day']):%Y}",
+    )
     c3.metric("Stock codes", f"{int(k['products']):,}")
-    c4.metric("Identified customers", f"{int(k['customers']):,}")
+    c4.metric("Customers", f"{int(k['customers']):,}")
+
+    st.caption(
+        f"Full period: {pd.Timestamp(k['first_day']):%b %Y} to "
+        f"{pd.Timestamp(k['last_day']):%b %Y}. "
+        "Transaction rows are counted after removing cross-sheet duplicates."
+    )
 
     st.subheader("Weekly demand (units)")
     if have(PROC / "weekly_series.csv", "Run src/prepare_forecasting.py."):
@@ -151,7 +160,7 @@ if page == "Data quality":
     min_units = cu.slider("Minimum invoice size (units)", 1000, 40000, 10000, 1000)
     big = query("""
         WITH inv AS (
-            SELECT invoice_no, ANY_VALUE(customer_id) AS customer_id,
+            SELECT invoice_no,
                    CAST(date_trunc('week', date_key) AS DATE) AS week_start,
                    SUM(quantity) AS units, COUNT(*) AS lines
             FROM fact_sales WHERE in_demand_target
@@ -159,7 +168,7 @@ if page == "Data quality":
         ), w AS (
             SELECT *, units / SUM(units) OVER (PARTITION BY week_start) AS share FROM inv
         )
-        SELECT invoice_no, customer_id, week_start, units, lines,
+        SELECT invoice_no, week_start, units, lines,
                ROUND(share * 100, 1) AS pct_of_week
         FROM w WHERE share >= ? AND units >= ? ORDER BY share DESC""",
         (float(share_thr), float(min_units)))

@@ -2,6 +2,8 @@
 
 *From retail transactions to weekly demand forecasts*
 
+[▶ Watch the project demo](https://drive.google.com/file/d/1-0_MSiLv0q6dbv6L5yguc2niVwPvhmGG/view?usp=sharing)
+
 ## Why I built it
 
 I work on retail software, mainly on features related to transactions and payments. That made me curious about the sales data behind those transactions and whether it could help estimate demand in the weeks ahead.
